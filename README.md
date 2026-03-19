@@ -1,0 +1,331 @@
+# DevZey Blog Platform 
+
+## Tech Stack
+
+* **Framework:** Next.js (App Router) + TypeScript
+* **Database:** MongoDB + Mongoose
+* **Styling:** Tailwind CSS + Tailwind Typography
+* **Markdown Rendering:** react-markdown
+* **Search:** MongoDB Full-Text Search / Atlas Search
+* **Authentication:** JWT (Admin dashboard)
+* **Deployment:** Vercel
+* **Other Libraries:** remark-gfm, rehype-highlight
+
+
+# Project Description
+
+Develop a **modern, high-performance developer blog platform for DevZey**.
+The platform should follow the **DevZey design system** (clean, developer-centric UI with dark/neutral tones and strong typography).
+
+The system must include:
+
+* Markdown-based content creation
+* Admin dashboard for content management
+* SEO optimization
+* Full-text search
+* Upvote system for posts
+* High performance through static generation and caching
+
+The goal is to create a **scalable developer blogging platform optimized for performance, discoverability, and content management**.
+
+
+
+# Sub-Tasks & Requirements
+
+# 1. SEO & Performance Research
+
+### On-Page SEO
+
+Implement modern SEO features supported by **Next.js App Router**:
+
+* **Dynamic Metadata API**
+
+  * Title
+  * Description
+  * Canonical URL
+  * Keywords
+
+* **Open Graph (OG) Tags**
+
+  * For social sharing (LinkedIn, Twitter, Facebook)
+
+* **JSON-LD Structured Data**
+
+  * Use **Article Schema**
+  * Include author, publish date, tags
+
+
+
+### Off-Page SEO Strategy
+
+Design a strategy suitable for **technical blogs**:
+
+* Backlink strategy through dev communities
+* RSS feed generation
+* Automatic **sitemap.xml**
+* Robots.txt generation
+* Social share previews
+
+
+
+### Performance Optimization
+
+Research and implement:
+
+**Incremental Static Regeneration (ISR)**
+
+Purpose:
+
+* Blog pages are statically generated (fast)
+* Updates happen automatically without full rebuild
+
+Example:
+
+```
+revalidate: 60
+```
+
+This ensures new posts update every 60 seconds.
+
+---
+
+# 2. Database & Schema Design (MongoDB)
+
+Create a **Post schema using Mongoose**.
+
+### Required Fields
+
+```
+Post {
+  title: string
+  slug: string
+  content: string (Markdown)
+  author: ObjectId
+  tags: string[]
+  category: string
+  series: string
+  upvotes: ObjectId[]
+  seo_metadata: {
+      title
+      description
+      keywords
+      ogImage
+  }
+  createdAt
+  updatedAt
+}
+```
+
+### Upvote Logic
+
+Requirements:
+
+* Each user can vote **only once**
+* Prevent duplicate votes using:
+
+  * User ID
+  * or IP hash (for guests)
+
+Logic example:
+
+```
+if userId already in upvotes
+   reject vote
+else
+   add userId to upvotes
+```
+
+---
+
+# 3. Markdown Engine Integration
+
+Use **react-markdown** to render blog content.
+
+### Plugins
+
+```
+remark-gfm
+```
+
+Supports:
+
+* Tables
+* Task lists
+* Strikethrough
+* Autolinks
+
+```
+rehype-highlight
+```
+
+Provides:
+
+* Syntax highlighting for code blocks
+
+
+
+### UI/UX Styling
+
+Use **@tailwindcss/typography**
+
+Example:
+
+```
+<article className="prose prose-invert max-w-none">
+```
+
+This will style markdown to match the **DevZey developer aesthetic**.
+
+
+
+# 4. Interactive Upvote Feature
+
+Build a **client-side upvote system**.
+
+### Optimistic UI
+
+User sees vote instantly while server processes.
+
+Example flow:
+
+1. User clicks upvote
+2. UI increases vote count
+3. API request sent
+4. If API fails → revert vote
+
+
+### API Route
+
+Create API endpoint:
+
+```
+/api/posts/[id]/upvote
+```
+
+Function:
+
+* Validate request
+* Check duplicate vote
+* Update MongoDB
+* Return new vote count
+
+
+# 5. Theme & Frontend Development
+
+Follow **Devzey.com UI style**.
+
+Design guidelines:
+
+* Dark mode first
+* Clean developer layout
+* High-quality typography
+
+Fonts:
+
+```
+Inter
+Geist
+```
+
+Layout characteristics:
+
+* Large readable text
+* Wide content area
+* Plenty of whitespace
+* Clean code blocks
+
+# 6. Search System
+
+Implement blog search using:
+
+### Option 1 (Recommended)
+
+MongoDB **Atlas Search**
+
+Benefits:
+
+* Relevance scoring
+* Fast indexing
+
+### Option 2 (Simple)
+
+Regex search:
+
+```
+title
+content
+tags
+```
+
+Search bar placed in:
+
+```
+/blog
+```
+
+
+# Deliverables (Definition of Done)
+
+### 1. SEO Audit Report
+
+Document describing implemented SEO techniques including:
+
+* Metadata API
+* Structured Data
+* Sitemap
+* Robots.txt
+
+
+### 2. Live Blog Module
+
+Working routes:
+
+```
+/blog
+/blog/[slug]
+```
+
+
+### 3. Admin Dashboard
+
+Capabilities:
+
+* Create posts
+* Edit posts
+* Delete posts
+* Manage tags/categories
+* User management
+
+### 4. Markdown Support
+
+Blog posts support:
+
+* Code blocks
+* Tables
+* Lists
+* Syntax highlighting
+
+
+### 5. Upvote System
+
+* Real-time vote updates
+* Votes stored in MongoDB
+* Duplicate vote protection
+
+
+### 6. Search System
+
+Working blog search using:
+
+* MongoDB full-text search
+
+
+### 7. Crawlers Support
+
+Automatically generated:
+
+```
+/sitemap.xml
+/robots.txt
+/rss.xml
+```
